@@ -1,9 +1,10 @@
+import { resilientRoute } from '@/app/lib/resilient-route';
 // pages/api/getUserId/route.ts
 
 import { NextApiRequest, NextApiResponse } from 'next';
 import { getisAdmin } from '@/app/utils/getUtils';
 
-export async function getHandler(req: NextApiRequest, res: NextApiResponse) {
+async function getHandler(req: NextApiRequest) {
   if (req.method !== 'GET') {
     return new Response(JSON.stringify({ error: 'Method not allowed' }), {
       status: 405,
@@ -47,4 +48,4 @@ export async function getHandler(req: NextApiRequest, res: NextApiResponse) {
   }
 }
 
-export { getHandler as GET };
+export const GET = resilientRoute(getHandler);

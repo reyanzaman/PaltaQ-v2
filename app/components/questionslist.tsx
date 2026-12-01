@@ -1,3 +1,4 @@
+import { profileImage } from '@/app/utils/profileImage';
 import {
     faPaperPlane,
     faFlag, faThumbsUp,
@@ -394,6 +395,10 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                 throw new Error(`Error: Failed to like question`);
             }
 
+            if (response.status === 202) {
+                toast.info('Reaction saved temporarily on this device. See storage status for sync details.');
+                return;
+            }
             const result = await response.text();
 
             // Update the local state based on the response
@@ -470,6 +475,10 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                 throw new Error(`Error: Failed to dislike question`);
             }
 
+            if (response.status === 202) {
+                toast.info('Reaction saved temporarily on this device. See storage status for sync details.');
+                return;
+            }
             const result = await response.text();
 
             // Update the local state based on the response
@@ -860,7 +869,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                 ></Image>
                                                             ) : (
                                                                 <Image
-                                                                    src={question.user.image}
+                                                                    src={profileImage(question.user.image)}
                                                                     alt="User Image"
                                                                     width={30}
                                                                     height={30}
@@ -908,7 +917,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                             {/* Rank Icon (hide when viewing as guest per your logic) */}
                                                                             {userRank && (
                                                                                 <Image
-                                                                                    src={`/${userRank.icon}`}
+                                                                                    src={`/${userRank.icon || '1.png'}`}
                                                                                     alt="Rank Icon"
                                                                                     width={25}
                                                                                     height={25}
@@ -982,7 +991,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                         {/* Blooms Badges */}
                                                         <div className={`order-1 sm:order-2 flex flex-wrap items-center gap-1 w-full sm:w-auto ${question?.questionType?.[0]?.remembering || question?.questionType?.[0]?.understanding || question?.questionType?.[0]?.applying || question?.questionType?.[0]?.analyzing || question?.questionType?.[0]?.evaluating || question?.questionType?.[0]?.creating ? 'lg:pl-3 pl-0' : ''}`}>
                                                             {/* Remembering */}
-                                                            {question.questionType[0].remembering && (
+                                                            {question.questionType?.[0]?.remembering && (
                                                                 <div
                                                                     className="badge bg-[#393d71] p-1"
                                                                     data-tooltip-id="badge-remember"
@@ -993,7 +1002,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                             )}
 
                                                             {/* Understanding */}
-                                                            {question.questionType[0].understanding && (
+                                                            {question.questionType?.[0]?.understanding && (
                                                                 <div
                                                                     className="badge bg-[#63899f] p-1"
                                                                     data-tooltip-id="badge-understand"
@@ -1004,7 +1013,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                             )}
 
                                                             {/* Applying */}
-                                                            {question.questionType[0].applying && (
+                                                            {question.questionType?.[0]?.applying && (
                                                                 <div
                                                                     className="badge bg-[#576042] p-1"
                                                                     data-tooltip-id="badge-apply"
@@ -1015,7 +1024,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                             )}
 
                                                             {/* Analyzing */}
-                                                            {question.questionType[0].analyzing && (
+                                                            {question.questionType?.[0]?.analyzing && (
                                                                 <div
                                                                     className="badge bg-[#578a72] p-1"
                                                                     data-tooltip-id="badge-analyze"
@@ -1026,7 +1035,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                             )}
 
                                                             {/* Evaluating */}
-                                                            {question.questionType[0].evaluating && (
+                                                            {question.questionType?.[0]?.evaluating && (
                                                                 <div
                                                                     className="badge bg-[#dca146] p-1"
                                                                     data-tooltip-id="badge-evaluate"
@@ -1037,7 +1046,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                             )}
 
                                                             {/* Creating */}
-                                                            {question.questionType[0].creating && (
+                                                            {question.questionType?.[0]?.creating && (
                                                                 <div
                                                                     className="badge bg-[#cb484f] p-1"
                                                                     data-tooltip-id="badge-create"
@@ -1348,7 +1357,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                                 ></Image>
                                                                                             ) : (
                                                                                                 <Image
-                                                                                                    src={paltaQ.user.image}
+                                                                                                    src={profileImage(paltaQ.user.image)}
                                                                                                     alt="User Image"
                                                                                                     width={30}
                                                                                                     height={30}
@@ -1396,7 +1405,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                                             {/* Rank Icon (hide when viewing as guest per your logic) */}
                                                                                                             {userRank && (
                                                                                                                 <Image
-                                                                                                                    src={`/${userRank.icon}`}
+                                                                                                                    src={`/${userRank.icon || '1.png'}`}
                                                                                                                     alt="Rank Icon"
                                                                                                                     width={25}
                                                                                                                     height={25}
@@ -1461,7 +1470,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                 {/* Blooms Badge */}
                                                                                 <div className={`order-1 sm:order-2 flex flex-wrap items-center gap-1 w-full sm:w-auto ${paltaQ?.questionType?.[0]?.remembering || paltaQ?.questionType?.[0]?.understanding || paltaQ?.questionType?.[0]?.applying || paltaQ?.questionType?.[0]?.analyzing || paltaQ?.questionType?.[0]?.evaluating || paltaQ?.questionType?.[0]?.creating ? 'lg:pl-3 pl-0' : ''}`}>
                                                                                     {/* Remembering */}
-                                                                                    {paltaQ.questionType[0].remembering && (
+                                                                                    {paltaQ.questionType?.[0]?.remembering && (
                                                                                         <div
                                                                                             className="badge bg-[#393d71] p-1"
                                                                                             data-tooltip-content="Remembering: The foundational level of Bloom's Taxonomy. It involves recalling basic facts, definitions, or concepts from memory, such as remembering dates, names, or key terms without needing to understand or analyze them."
@@ -1472,7 +1481,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                     )}
 
                                                                                     {/* Understanding */}
-                                                                                    {paltaQ.questionType[0].understanding && (
+                                                                                    {paltaQ.questionType?.[0]?.understanding && (
                                                                                         <div
                                                                                             className="badge bg-[#63899f] p-1"
                                                                                             data-tooltip-content="The second level of Bloom's Taxonomy. It involves grasping the meaning of information, such as interpreting instructions, summarizing a text, or explaining a concept in your own words. This level goes beyond mere recall by requiring comprehension of the material."
@@ -1483,7 +1492,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                     )}
 
                                                                                     {/* Applying */}
-                                                                                    {paltaQ.questionType[0].applying && (
+                                                                                    {paltaQ.questionType?.[0]?.applying && (
                                                                                         <div
                                                                                             className="badge bg-[#576042] p-1"
                                                                                             data-tooltip-content="The third level of Bloom's Taxonomy. It involves using knowledge in new situations, such as applying formulas to solve problems, using concepts in practice, or carrying out a procedure in a different context. This level focuses on the ability to implement learned material."
@@ -1494,7 +1503,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                     )}
 
                                                                                     {/* Analying */}
-                                                                                    {paltaQ.questionType[0].analyzing && (
+                                                                                    {paltaQ.questionType?.[0]?.analyzing && (
                                                                                         <div
                                                                                             className="badge bg-[#578a72] p-1"
                                                                                             data-tooltip-content="The fourth level of Bloom's Taxonomy. It involves breaking down information into components to understand its structure, such as comparing and contrasting ideas, identifying relationships, or recognizing patterns. This level requires critical thinking to dissect information."
@@ -1505,7 +1514,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                     )}
 
                                                                                     {/* Evaluate */}
-                                                                                    {paltaQ.questionType[0].evaluating && (
+                                                                                    {paltaQ.questionType?.[0]?.evaluating && (
                                                                                         <div
                                                                                             className="badge bg-[#dca146] p-1"
                                                                                             data-tooltip-content="The fifth level of Bloom's Taxonomy. It involves making judgments based on criteria and standards, such as critiquing an argument, assessing the validity of a source, or weighing the pros and cons of a decision. This level requires both analysis and justification."
@@ -1516,7 +1525,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                     )}
 
                                                                                     {/* Create */}
-                                                                                    {paltaQ.questionType[0].creating && (
+                                                                                    {paltaQ.questionType?.[0]?.creating && (
                                                                                         <div
                                                                                             className="badge bg-[#cb484f] p-1"
                                                                                             data-tooltip-content="The highest level of Bloom's Taxonomy. It involves generating new ideas, products, or ways of viewing things, such as designing a project, composing a story, or proposing a theory. This level emphasizes innovation and the ability to put elements together in a novel way."
@@ -1857,7 +1866,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                 ></Image>
                                                             ) : (
                                                                 <Image
-                                                                    src={question.user.image}
+                                                                    src={profileImage(question.user.image)}
                                                                     alt="User Image"
                                                                     width={30}
                                                                     height={30}
@@ -1906,7 +1915,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                             {/* Rank Icon (hide when viewing as guest per your logic) */}
                                                                             {userRank && (
                                                                                 <Image
-                                                                                    src={`/${userRank.icon}`}
+                                                                                    src={`/${userRank.icon || '1.png'}`}
                                                                                     alt="Rank Icon"
                                                                                     width={25}
                                                                                     height={25}
@@ -1980,7 +1989,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                         {/* Blooms Badges */}
                                                         <div className={`order-1 sm:order-2 flex flex-wrap items-center gap-1 w-full sm:w-auto ${question?.questionType?.[0]?.remembering || question?.questionType?.[0]?.understanding || question?.questionType?.[0]?.applying || question?.questionType?.[0]?.analyzing || question?.questionType?.[0]?.evaluating || question?.questionType?.[0]?.creating ? 'lg:pl-3 pl-0' : ''}`}>
                                                             {/* Remembering */}
-                                                            {question.questionType[0].remembering && (
+                                                            {question.questionType?.[0]?.remembering && (
                                                                 <div
                                                                     className="badge bg-[#393d71] p-1"
                                                                     data-tooltip-id="badge-remember"
@@ -1991,7 +2000,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                             )}
 
                                                             {/* Understanding */}
-                                                            {question.questionType[0].understanding && (
+                                                            {question.questionType?.[0]?.understanding && (
                                                                 <div
                                                                     className="badge bg-[#63899f] p-1"
                                                                     data-tooltip-id="badge-understand"
@@ -2002,7 +2011,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                             )}
 
                                                             {/* Applying */}
-                                                            {question.questionType[0].applying && (
+                                                            {question.questionType?.[0]?.applying && (
                                                                 <div
                                                                     className="badge bg-[#576042] p-1"
                                                                     data-tooltip-id="badge-apply"
@@ -2013,7 +2022,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                             )}
 
                                                             {/* Analyzing */}
-                                                            {question.questionType[0].analyzing && (
+                                                            {question.questionType?.[0]?.analyzing && (
                                                                 <div
                                                                     className="badge bg-[#578a72] p-1"
                                                                     data-tooltip-id="badge-analyze"
@@ -2024,7 +2033,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                             )}
 
                                                             {/* Evaluating */}
-                                                            {question.questionType[0].evaluating && (
+                                                            {question.questionType?.[0]?.evaluating && (
                                                                 <div
                                                                     className="badge bg-[#dca146] p-1"
                                                                     data-tooltip-id="badge-evaluate"
@@ -2035,7 +2044,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                             )}
 
                                                             {/* Creating */}
-                                                            {question.questionType[0].creating && (
+                                                            {question.questionType?.[0]?.creating && (
                                                                 <div
                                                                     className="badge bg-[#cb484f] p-1"
                                                                     data-tooltip-id="badge-create"
@@ -2350,7 +2359,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                                 ></Image>
                                                                                             ) : (
                                                                                                 <Image
-                                                                                                    src={paltaQ.user.image}
+                                                                                                    src={profileImage(paltaQ.user.image)}
                                                                                                     alt="User Image"
                                                                                                     width={30}
                                                                                                     height={30}
@@ -2398,7 +2407,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                                             {/* Rank Icon (hide when viewing as guest per your logic) */}
                                                                                                             {userRank && (
                                                                                                                 <Image
-                                                                                                                    src={`/${userRank.icon}`}
+                                                                                                                    src={`/${userRank.icon || '1.png'}`}
                                                                                                                     alt="Rank Icon"
                                                                                                                     width={25}
                                                                                                                     height={25}
@@ -2464,7 +2473,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                 {/* Blooms Badge */}
                                                                                 <div className={`order-1 sm:order-2 flex flex-wrap items-center gap-1 w-full sm:w-auto ${paltaQ?.questionType?.[0]?.remembering || paltaQ?.questionType?.[0]?.understanding || paltaQ?.questionType?.[0]?.applying || paltaQ?.questionType?.[0]?.analyzing || paltaQ?.questionType?.[0]?.evaluating || paltaQ?.questionType?.[0]?.creating ? 'lg:pl-3 pl-0' : ''}`}>
                                                                                     {/* Remembering */}
-                                                                                    {paltaQ.questionType[0].remembering && (
+                                                                                    {paltaQ.questionType?.[0]?.remembering && (
                                                                                         <div
                                                                                             className="badge bg-[#393d71] p-1"
                                                                                             data-tooltip-content="Remembering: The foundational level of Bloom's Taxonomy. It involves recalling basic facts, definitions, or concepts from memory, such as remembering dates, names, or key terms without needing to understand or analyze them."
@@ -2475,7 +2484,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                     )}
 
                                                                                     {/* Understanding */}
-                                                                                    {paltaQ.questionType[0].understanding && (
+                                                                                    {paltaQ.questionType?.[0]?.understanding && (
                                                                                         <div
                                                                                             className="badge bg-[#63899f] p-1"
                                                                                             data-tooltip-content="The second level of Bloom's Taxonomy. It involves grasping the meaning of information, such as interpreting instructions, summarizing a text, or explaining a concept in your own words. This level goes beyond mere recall by requiring comprehension of the material."
@@ -2486,7 +2495,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                     )}
 
                                                                                     {/* Applying */}
-                                                                                    {paltaQ.questionType[0].applying && (
+                                                                                    {paltaQ.questionType?.[0]?.applying && (
                                                                                         <div
                                                                                             className="badge bg-[#576042] p-1"
                                                                                             data-tooltip-content="The third level of Bloom's Taxonomy. It involves using knowledge in new situations, such as applying formulas to solve problems, using concepts in practice, or carrying out a procedure in a different context. This level focuses on the ability to implement learned material."
@@ -2497,7 +2506,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                     )}
 
                                                                                     {/* Analying */}
-                                                                                    {paltaQ.questionType[0].analyzing && (
+                                                                                    {paltaQ.questionType?.[0]?.analyzing && (
                                                                                         <div
                                                                                             className="badge bg-[#578a72] p-1"
                                                                                             data-tooltip-content="The fourth level of Bloom's Taxonomy. It involves breaking down information into components to understand its structure, such as comparing and contrasting ideas, identifying relationships, or recognizing patterns. This level requires critical thinking to dissect information."
@@ -2508,7 +2517,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                     )}
 
                                                                                     {/* Evaluate */}
-                                                                                    {paltaQ.questionType[0].evaluating && (
+                                                                                    {paltaQ.questionType?.[0]?.evaluating && (
                                                                                         <div
                                                                                             className="badge bg-[#dca146] p-1"
                                                                                             data-tooltip-content="The fifth level of Bloom's Taxonomy. It involves making judgments based on criteria and standards, such as critiquing an argument, assessing the validity of a source, or weighing the pros and cons of a decision. This level requires both analysis and justification."
@@ -2519,7 +2528,7 @@ export default function QuestionsList({ classId, refresh, handleRefresh, toggleR
                                                                                     )}
 
                                                                                     {/* Create */}
-                                                                                    {paltaQ.questionType[0].creating && (
+                                                                                    {paltaQ.questionType?.[0]?.creating && (
                                                                                         <div
                                                                                             className="badge bg-[#cb484f] p-1"
                                                                                             data-tooltip-content="The highest level of Bloom's Taxonomy. It involves generating new ideas, products, or ways of viewing things, such as designing a project, composing a story, or proposing a theory. This level emphasizes innovation and the ability to put elements together in a novel way."

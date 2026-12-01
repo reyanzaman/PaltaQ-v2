@@ -332,3 +332,11 @@ enum QuestionCategory {
   Palta
   PaltaPalta
 }
+
+model OfflineMutationReceipt {
+  key         String   @id
+  fingerprint String
+  status      Int
+  body        String
+  createdAt   DateTime @default(now()) @db.Timestamptz(6)
+}

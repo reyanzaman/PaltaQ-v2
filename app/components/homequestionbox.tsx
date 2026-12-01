@@ -9,7 +9,7 @@ import {
   faE,
 } from "@fortawesome/free-solid-svg-icons";
 import { toast } from "react-toastify";
-import { QuestionCategory } from "@/app/utils/postUtils";
+import { QuestionCategory } from "@/app/utils/questionCategory";
 import { useSession } from "next-auth/react";
 
 export default function QuestionBox({

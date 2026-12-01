@@ -14,7 +14,7 @@ function parseCookies(header: string | null): Record<string, string> {
 
 const RATE_LIMIT_MS = 30 * 60 * 1000; // 30 minutes
 
-async function postHandler(req: Request, res: NextApiResponse) {
+async function postHandler(req: Request) {
     if (req.method === 'POST') {
       try {
         // Check for rate limiting

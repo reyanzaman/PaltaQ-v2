@@ -1,3 +1,4 @@
+import { resilientRoute } from '@/app/lib/resilient-route';
 import { NextApiResponse } from 'next';
 import prisma from '@/app/lib/prisma';
 import { getToken } from 'next-auth/jwt';
@@ -5,7 +6,7 @@ import { getUserIDFromDatabase } from '@/app/utils/getUtils';
 
 const secret = process.env.SECRET;
 
-export async function getHandler(req: Request, res: NextApiResponse) {
+async function getHandler(req: Request) {
     if (req.method === 'GET') {
         const url = req?.url ? new URL(req.url) : null;
 
@@ -71,4 +72,4 @@ export async function getHandler(req: Request, res: NextApiResponse) {
     }
 }
 
-export { getHandler as GET };
+export const GET = resilientRoute(getHandler);

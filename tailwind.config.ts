@@ -16,7 +16,7 @@ const config: Config = {
     },
   },
   plugins: [
-    function ({ addUtilities }) {
+    function ({ addUtilities }: { addUtilities: Function }) {
       const newUtilities = {
         ".scrollbar-thin": {
           scrollbarWidth: "thin",

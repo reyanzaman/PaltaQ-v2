@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from 'react';
-import useFetchUsers from '@/app/hooks/useFetchUsers/route';
+import useFetchUsers from '@/app/hooks/useFetchUsers/useFetchUsers';
 import { nunito } from "@/app/ui/fonts";
 
 import { useSession } from "next-auth/react";

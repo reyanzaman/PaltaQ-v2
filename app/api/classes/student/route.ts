@@ -1,7 +1,8 @@
+import { resilientRoute } from '@/app/lib/resilient-route';
 import { NextApiResponse } from 'next';
 import prisma from '@/app/lib/prisma';
 
-export async function deleteHandler(req: Request, res: NextApiResponse) {
+async function deleteHandler(req: Request) {
     if (req.method === 'DELETE') {
         const url = req?.url ? new URL(req.url) : null;
         const uid = url?.searchParams.get('uid');
@@ -48,7 +49,7 @@ export async function deleteHandler(req: Request, res: NextApiResponse) {
     }
 }
 
-export async function getHandler(req: Request, res: NextApiResponse) {
+async function getHandler(req: Request) {
     if (req.method === 'GET') {
         const url = req?.url ? new URL(req.url) : null;
         const id = url?.searchParams.get('id');
@@ -137,5 +138,5 @@ export async function getHandler(req: Request, res: NextApiResponse) {
     }
 }
 
-export { deleteHandler as DELETE };
-export { getHandler as GET };
+export const DELETE = resilientRoute(deleteHandler);
+export const GET = resilientRoute(getHandler);

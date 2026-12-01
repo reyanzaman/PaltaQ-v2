@@ -264,7 +264,7 @@ const FacultyClass: React.FC<{ user: User }> = ({ user }) => {
 
       if (response.ok) {
         setRefresh(!refresh);
-        toast.success("Class deleted");
+        toast.success(response.status === 202 ? "Deletion saved on this device; awaiting sync" : "Class deleted");
       } else {
         // Handle error
         console.error("Failed to delete class");
@@ -317,7 +317,7 @@ const FacultyClass: React.FC<{ user: User }> = ({ user }) => {
 
       if (response.ok) {
         setRefresh(!refresh);
-        toast.success("Class details updated");
+        toast.success(response.status === 202 ? "Changes saved on this device; awaiting sync" : "Class details updated");
         setNewClassStartTime("");
         setNewClassEndTime("");
         setNewClassDays([]);

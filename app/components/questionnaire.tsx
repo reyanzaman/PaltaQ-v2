@@ -267,7 +267,7 @@ export default function QuestionnaireForm() {
                 return;
             }
 
-            toast.success("Submitted");
+            toast.success(response.status === 202 ? 'Saved temporarily on this device; awaiting sync' : 'Submitted');
 
             setTimeout(() => {
                 window.location.href = "/pages/questions";

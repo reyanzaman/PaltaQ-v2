@@ -171,7 +171,7 @@ export default function PurgeComponent() {
             if (response.ok) {
                 const data = await response.json();
                 toast.update(loadingToastId, {
-                    render: data,
+                    render: response.status === 202 ? data.message : data,
                     type: 'success',
                     isLoading: false,
                     autoClose: 3000,

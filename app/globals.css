@@ -28,3 +28,21 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+body { padding-bottom: 6rem; }
+.paltaq-storage-notice { position: fixed; bottom: 0; left: 0; right: 0; z-index: 1000; padding: 12px 24px; background: #fff7df; color: #513b12; border-top: 1px solid #d5bf87; font-size: 14px; line-height: 1.5; max-height: 45vh; overflow: auto; }
+.paltaq-notice-link { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; margin-right: 16px; }
+.paltaq-storage-notice summary { cursor: pointer; font-weight: 600; }
+.paltaq-storage-notice li { padding: 12px 0; border-bottom: 1px solid #d5bf87; overflow-wrap: anywhere; }
+.paltaq-storage-notice li span { display: block; }
+.paltaq-storage-notice li button, .paltaq-notice-actions button { padding: 8px 12px; text-decoration: underline; }
+.paltaq-notice-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.paltaq-saved-change { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 12rem; overflow: auto; font: inherit; }
+.paltaq-hold-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 48px); padding: 32px; border-radius: 16px; background: #f8f8fb; color: #27272a; box-shadow: 0 24px 72px #18181b40; }
+.paltaq-hold-dialog::backdrop { background: #18181b99; }
+.paltaq-hold-dialog h2 { font-size: 28px; line-height: 1.2; font-weight: 700; margin-bottom: 16px; }
+.paltaq-hold-dialog p { font-size: 16px; line-height: 1.6; margin-bottom: 16px; }
+.paltaq-continue { margin-top: 8px; padding: 12px 18px; border-radius: 8px; background: #393b52; color: white; font-weight: 600; }
+.paltaq-continue:hover { background: #242638; }
+.paltaq-hold-dialog button:focus-visible, .paltaq-storage-notice button:focus-visible, .paltaq-storage-notice summary:focus-visible { outline: 2px solid #393b52; outline-offset: 4px; }
+@media (max-width: 600px) { .paltaq-hold-dialog { padding: 24px; } .paltaq-storage-notice { padding: 10px 16px; } }

@@ -1,3 +1,4 @@
+import { resilientRoute } from '@/app/lib/resilient-route';
 import { NextApiResponse } from "next";
 import {
   validateQuestion,
@@ -31,7 +32,7 @@ function errorResponse(message: string, status: number = 500, extra?: any) {
   );
 }
 
-async function postHandler(req: Request, res: NextApiResponse) {
+async function postHandler(req: Request) {
   if (req.method === "POST") {
     try {
       const token = await getToken({ req: req as any, secret });
@@ -312,4 +313,4 @@ async function postHandler(req: Request, res: NextApiResponse) {
   return errorResponse("Method not allowed", 405);
 }
 
-export { postHandler as POST };
+export const POST = resilientRoute(postHandler);

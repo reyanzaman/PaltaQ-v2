@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description: "Admin Question Purge Dashboard of PaltaQ V2",
 };
 
-export default function Admin(props) {
+export default function Admin() {
   
   return (
     <div className={`${nunito.className} antialiased flex flex-row pt-[2em]`}>

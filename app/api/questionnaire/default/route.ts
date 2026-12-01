@@ -1,7 +1,8 @@
+import { resilientRoute } from '@/app/lib/resilient-route';
 import { NextApiResponse } from 'next';
 import prisma from '@/app/lib/prisma';
 
-export async function postHandler(req: Request, res: NextApiResponse) {
+async function postHandler(req: Request) {
     if (req.method === 'POST') {
         const url = req?.url ? new URL(req.url) : null;
         const ceid = url?.searchParams.get('ceid');
@@ -63,7 +64,7 @@ export async function postHandler(req: Request, res: NextApiResponse) {
     }
 }
 
-export async function patchHandler(req: Request, res: NextApiResponse) {
+async function patchHandler(req: Request) {
     if (req.method === 'PATCH') {
         const url = req?.url ? new URL(req.url) : null;
         const ceid = url?.searchParams.get('ceid');
@@ -250,5 +251,5 @@ export async function patchHandler(req: Request, res: NextApiResponse) {
     }
 }
 
-export { postHandler as POST };
-export { patchHandler as PATCH };
+export const POST = resilientRoute(postHandler);
+export const PATCH = resilientRoute(patchHandler);

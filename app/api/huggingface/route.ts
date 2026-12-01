@@ -17,7 +17,7 @@ async function query(data: any) {
     return result;
 }
 
-async function postHandler(req: Request, res: NextApiResponse) {
+async function postHandler(req: Request) {
     if (req.method === 'POST') {
         // Get data from the request body
         const data = req.body;

@@ -1,7 +1,8 @@
+import { resilientRoute } from '@/app/lib/resilient-route';
 import { NextApiRequest, NextApiResponse } from 'next';
 import prisma from '@/app/lib/prisma';
 
-async function getHandler(req: NextApiRequest, res: NextApiResponse) {
+async function getHandler(req: NextApiRequest) {
   if (req.method === 'GET') {
 
     const url = req?.url ? new URL(req.url) : null;
@@ -55,4 +56,4 @@ async function getHandler(req: NextApiRequest, res: NextApiResponse) {
   }
 }
 
-export { getHandler as GET };
+export const GET = resilientRoute(getHandler);

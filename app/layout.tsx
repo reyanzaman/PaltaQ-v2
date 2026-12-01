@@ -6,6 +6,7 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useEffect, useState } from 'react';
 import SideNav from '@/app/components/sidebar';
+import OfflineProvider from '@/app/components/offline-provider';
 
 export default function RootLayout({
   children,
@@ -36,6 +37,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body suppressHydrationWarning className="scrollbar-thin scrollbar-webkit">
         <SessionProvider>
+          <OfflineProvider>
           <SideNav
             isMobile={isMobile}
             isMobileMenuOpen={isMobileMenuOpen}
@@ -44,6 +46,7 @@ export default function RootLayout({
           />
           {children}
           <ToastContainer />
+          </OfflineProvider>
         </SessionProvider>
       </body>
     </html>

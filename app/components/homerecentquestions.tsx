@@ -1,4 +1,5 @@
 "use client";
+import { profileImage } from '@/app/utils/profileImage';
 
 import { faPaperPlane, faFlag, faThumbsUp, faThumbsDown, faComment, faEye, faEyeSlash, faWandMagicSparkles, faComments } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -8,7 +9,7 @@ import Image from 'next/image';
 import React, { useEffect, useMemo, useState } from 'react';
 import { useSession } from "next-auth/react";
 import { toast } from 'react-toastify';
-import { QuestionCategory } from '@/app/utils/postUtils';
+import { QuestionCategory } from '@/app/utils/questionCategory';
 
 import QuestionBox from "@/app/components/homequestionbox";
 import PaltaQComponent from "@/app/components/paltaQ";
@@ -267,6 +268,10 @@ export default function RecentQuestions() {
                 throw new Error(`Error: Failed to Like Question`);
             }
 
+            if (response.status === 202) {
+                toast.info('Reaction saved temporarily on this device. See storage status for sync details.');
+                return;
+            }
             const result = await response.text();
 
             // Update the local state based on the response
@@ -343,6 +348,10 @@ export default function RecentQuestions() {
                 throw new Error(`Error: Failed to Dislike Question`);
             }
 
+            if (response.status === 202) {
+                toast.info('Reaction saved temporarily on this device. See storage status for sync details.');
+                return;
+            }
             const result = await response.text();
 
             // Update the local state based on the response
@@ -691,7 +700,7 @@ export default function RecentQuestions() {
                                                 />
                                             ) : (
                                                 <Image
-                                                    src={question.user.image}
+                                                    src={profileImage(question.user.image)}
                                                     alt="User Image"
                                                     width={30}
                                                     height={30}
@@ -743,7 +752,7 @@ export default function RecentQuestions() {
                                                             {/* Rank Icon (hide when viewing as guest per your logic) */}
                                                             {userRank && !isGuestView && (
                                                                 <Image
-                                                                    src={`/${userRank.icon}`}
+                                                                    src={`/${userRank.icon || '1.png'}`}
                                                                     alt="Rank Icon"
                                                                     width={25}
                                                                     height={25}
@@ -815,7 +824,7 @@ export default function RecentQuestions() {
                                         {/* Blooms Badges */}
                                         <div className={`order-1 sm:order-2 flex flex-wrap items-center gap-1 w-full sm:w-auto ${question?.questionType?.[0]?.remembering || question?.questionType?.[0]?.understanding || question?.questionType?.[0]?.applying || question?.questionType?.[0]?.analyzing || question?.questionType?.[0]?.evaluating || question?.questionType?.[0]?.creating ? 'lg:pl-3 pl-0' : ''}`}>
                                             {/* Remembering */}
-                                            {question.questionType[0].remembering && (
+                                            {question.questionType?.[0]?.remembering && (
                                                 <div
                                                     className="badge bg-[#393d71] p-1"
                                                     data-tooltip-id="badge-remember"
@@ -826,7 +835,7 @@ export default function RecentQuestions() {
                                             )}
 
                                             {/* Understanding */}
-                                            {question.questionType[0].understanding && (
+                                            {question.questionType?.[0]?.understanding && (
                                                 <div
                                                     className="badge bg-[#63899f] p-1"
                                                     data-tooltip-id="badge-understand"
@@ -837,7 +846,7 @@ export default function RecentQuestions() {
                                             )}
 
                                             {/* Applying */}
-                                            {question.questionType[0].applying && (
+                                            {question.questionType?.[0]?.applying && (
                                                 <div
                                                     className="badge bg-[#576042] p-1"
                                                     data-tooltip-id="badge-apply"
@@ -848,7 +857,7 @@ export default function RecentQuestions() {
                                             )}
 
                                             {/* Analyzing */}
-                                            {question.questionType[0].analyzing && (
+                                            {question.questionType?.[0]?.analyzing && (
                                                 <div
                                                     className="badge bg-[#578a72] p-1"
                                                     data-tooltip-id="badge-analyze"
@@ -859,7 +868,7 @@ export default function RecentQuestions() {
                                             )}
 
                                             {/* Evaluating */}
-                                            {question.questionType[0].evaluating && (
+                                            {question.questionType?.[0]?.evaluating && (
                                                 <div
                                                     className="badge bg-[#dca146] p-1"
                                                     data-tooltip-id="badge-evaluate"
@@ -870,7 +879,7 @@ export default function RecentQuestions() {
                                             )}
 
                                             {/* Creating */}
-                                            {question.questionType[0].creating && (
+                                            {question.questionType?.[0]?.creating && (
                                                 <div
                                                     className="badge bg-[#cb484f] p-1"
                                                     data-tooltip-id="badge-create"
@@ -1172,7 +1181,7 @@ export default function RecentQuestions() {
                                                                 {/* Avatar (unified size for anon/non-anon) */}
                                                                 <div className="icon shadow-inset border border-light rounded-full p-1 shrink-0">
                                                                     <Image
-                                                                        src={paltaQ.isAnonymous ? '/default_image.png' : paltaQ.user.image}
+                                                                        src={paltaQ.isAnonymous ? '/default_image.png' : profileImage(paltaQ.user.image)}
                                                                         alt={paltaQ.isAnonymous ? 'Anonymous Image' : 'User Image'}
                                                                         width={28}
                                                                         height={28}
@@ -1233,7 +1242,7 @@ export default function RecentQuestions() {
                                                                         {/* Rank Icon (uses parent question's rank logic as in your code) */}
                                                                         {rank[question.user.id] && question.user.id !== uid && (
                                                                             <Image
-                                                                                src={`/${rank[question.user.id].icon}`}
+                                                                                src={`/${rank[question.user.id].icon || '1.png'}`}
                                                                                 alt="Rank Icon"
                                                                                 width={22}
                                                                                 height={22}
@@ -1290,32 +1299,32 @@ export default function RecentQuestions() {
 
                                                                 {/* Blooms Badge */}
                                                                 <div className="flex flex-wrap items-center gap-1">
-                                                                    {paltaQ.questionType[0].remembering && (
+                                                                    {paltaQ.questionType?.[0]?.remembering && (
                                                                         <div className="badge bg-[#393d71] px-2" data-tooltip-content="Remembering..." data-tooltip-id="PQ-badge-remember">
                                                                             <span className="font-bold text-white text-[10px] sm:text-xs">RE</span>
                                                                         </div>
                                                                     )}
-                                                                    {paltaQ.questionType[0].understanding && (
+                                                                    {paltaQ.questionType?.[0]?.understanding && (
                                                                         <div className="badge bg-[#63899f] px-1.5 py-1" data-tooltip-content="Understanding..." data-tooltip-id="PQ-badge-understand">
                                                                             <span className="font-bold text-white text-[10px] sm:text-xs">UN</span>
                                                                         </div>
                                                                     )}
-                                                                    {paltaQ.questionType[0].applying && (
+                                                                    {paltaQ.questionType?.[0]?.applying && (
                                                                         <div className="badge bg-[#576042] px-1.5 py-1" data-tooltip-content="Applying..." data-tooltip-id="PQ-badge-apply">
                                                                             <span className="font-bold text-white text-[10px] sm:text-xs">AP</span>
                                                                         </div>
                                                                     )}
-                                                                    {paltaQ.questionType[0].analyzing && (
+                                                                    {paltaQ.questionType?.[0]?.analyzing && (
                                                                         <div className="badge bg-[#578a72] px-1.5 py-1" data-tooltip-content="Analyzing..." data-tooltip-id="PQ-badge-analyze">
                                                                             <span className="font-bold text-white text-[10px] sm:text-xs">AN</span>
                                                                         </div>
                                                                     )}
-                                                                    {paltaQ.questionType[0].evaluating && (
+                                                                    {paltaQ.questionType?.[0]?.evaluating && (
                                                                         <div className="badge bg-[#dca146] px-1.5 py-1" data-tooltip-content="Evaluating..." data-tooltip-id="PQ-badge-evaluate">
                                                                             <span className="font-bold text-white text-[10px] sm:text-xs">EV</span>
                                                                         </div>
                                                                     )}
-                                                                    {paltaQ.questionType[0].creating && (
+                                                                    {paltaQ.questionType?.[0]?.creating && (
                                                                         <div className="badge bg-[#cb484f] px-1.5 py-1" data-tooltip-content="Creating..." data-tooltip-id="PQ-badge-create">
                                                                             <span className="font-bold text-white text-[10px] sm:text-xs">CR</span>
                                                                         </div>

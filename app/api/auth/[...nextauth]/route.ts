@@ -2,7 +2,7 @@ import NextAuth from "next-auth";
 import GoogleProvider from "next-auth/providers/google";
 import prisma from "@/app/lib/prisma";
 
-export const authOptions = {
+const authOptions = {
     providers: [
         GoogleProvider({
             clientId: process.env.GOOGLE_CLIENT_ID || "",
@@ -41,35 +41,15 @@ export const authOptions = {
         },
         async signIn({ user, account }: { user: any, account: any }) {
             const { email, name, image } = user;
-
-            // Check if the user already exists in the database
-            const existingUser = await prisma.user.findUnique({
-                where: { email }
-            });
-
-            if (!existingUser) {
-                // User doesn't exist, create a new user record in the database
-                const newUser = await prisma.user.create({
-                    data: {
-                        email,
-                        name,
-                        image
-                    }
+            if (!email) return false;
+            try {
+                await prisma.user.upsert({
+                    where: { email },
+                    update: { ...(image ? { image } : {}), userDetails: { upsert: { create: {}, update: {} } } },
+                    create: { email, name, image: image || '/default_image2.png', userDetails: { create: {} } },
                 });
-                await prisma.userDetails.create({
-                    data: {
-                        userId: newUser.id
-                    }
-                });
-            } else {
-                // User exists, check if the image matches
-                if (existingUser.image !== image) {
-                    // Update the user image
-                    await prisma.user.update({
-                        where: { email },
-                        data: { image }
-                    });
-                }
+            } catch {
+                // OAuth is still verified; private DB operations remain unavailable.
             }
             return true; // Allow sign-in to proceed
         },

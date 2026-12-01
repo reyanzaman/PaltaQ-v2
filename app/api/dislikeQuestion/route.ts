@@ -1,10 +1,11 @@
+import { resilientRoute } from '@/app/lib/resilient-route';
 import { NextApiRequest, NextApiResponse } from 'next';
 import prisma from '@/app/lib/prisma';import { getToken } from "next-auth/jwt";
 import { getUserIDFromDatabase } from "@/app/utils/getUtils";
 
 const secret = process.env.SECRET;
 
-export async function postHandler(req: Request, res: NextApiResponse) {
+async function postHandler(req: Request) {
     if (req.method !== 'POST') {
         return new Response(JSON.stringify({ error: 'Method not allowed' }), {
             status: 405,
@@ -179,4 +180,4 @@ export async function postHandler(req: Request, res: NextApiResponse) {
     }
 }
 
-export { postHandler as POST };
+export const POST = resilientRoute(postHandler);

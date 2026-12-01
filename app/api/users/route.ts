@@ -1,6 +1,7 @@
+import { resilientRoute } from '@/app/lib/resilient-route';
 import prisma from '@/app/lib/prisma';
 
-export async function GET() {
+async function handleGET() {
   
   try {
     const users = await prisma.user.findMany({
@@ -14,3 +15,5 @@ export async function GET() {
     return new Response(JSON.stringify({ error: 'Failed to fetch users' }), { status: 500 });
   }
 }
+
+export const GET = resilientRoute(handleGET);

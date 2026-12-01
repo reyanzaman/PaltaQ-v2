@@ -1,3 +1,4 @@
+import { resilientRoute } from '@/app/lib/resilient-route';
 import prisma from "@/app/lib/prisma";
 import { GENERAL_CLASS_ID, GENERAL_TOPIC_ID } from "@/app/lib/constants";
 
@@ -38,7 +39,7 @@ const questionInclude = {
   questionType: true,
 } as const;
 
-export async function GET(req: Request) {
+async function handleGET(req: Request) {
   if (req.method !== "GET") {
     return new Response(JSON.stringify({ error: "Method not allowed" }), {
       status: 405,
@@ -83,3 +84,5 @@ export async function GET(req: Request) {
     });
   }
 }
+
+export const GET = resilientRoute(handleGET);

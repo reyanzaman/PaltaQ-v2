@@ -18,7 +18,7 @@ interface User {
     updatedAt: string;
 }
 
-export default function Questionnaire(props) {
+export default function Questionnaire() {
 
     const { data: session, status } = useSession();
     const router = useRouter()

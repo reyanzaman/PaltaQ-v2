@@ -1,4 +1,5 @@
 "use client";
+import { profileImage } from '@/app/utils/profileImage';
 
 import { faPaperPlane, faFlag, faThumbsUp, faThumbsDown, faComment, faEye, faEyeSlash, faWandMagicSparkles, faComments } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
@@ -8,7 +9,7 @@ import Image from 'next/image';
 import React, { useCallback, useEffect, useState } from 'react';
 import { useSession } from "next-auth/react";
 import { toast } from 'react-toastify';
-import { QuestionCategory } from '@/app/utils/postUtils';
+import { QuestionCategory } from '@/app/utils/questionCategory';
 import { getRankDetails } from '../utils/rankings';
 import { GUEST_USER_ID as uid } from '../lib/constants';
 import GeneratedResponse from './generatedResponse';
@@ -157,6 +158,10 @@ const PaltaQComponent: React.FC<PaltaQProps> = ({
                 throw new Error(`Error: Failed to Like Question`);
             }
 
+            if (response.status === 202) {
+                toast.info('Reaction saved temporarily on this device. See storage status for sync details.');
+                return;
+            }
             const result = await response.text();
 
             // Update the local state based on the response
@@ -211,6 +216,10 @@ const PaltaQComponent: React.FC<PaltaQProps> = ({
                 throw new Error(`Error: Failed to Dislike Question`);
             }
 
+            if (response.status === 202) {
+                toast.info('Reaction saved temporarily on this device. See storage status for sync details.');
+                return;
+            }
             const result = await response.text();
 
             // Update the local state based on the response
@@ -556,7 +565,7 @@ const PaltaQComponent: React.FC<PaltaQProps> = ({
                                                 ></Image>
                                             ) : (
                                                 <Image
-                                                    src={paltaQ.user.image}
+                                                    src={profileImage(paltaQ.user.image)}
                                                     alt="User Image"
                                                     width={30}
                                                     height={30}
@@ -604,7 +613,7 @@ const PaltaQComponent: React.FC<PaltaQProps> = ({
                                                             {/* Rank Icon (hide when viewing as guest per your logic) */}
                                                             {userRank && (
                                                                 <Image
-                                                                    src={`/${userRank.icon}`}
+                                                                    src={`/${userRank.icon || '1.png'}`}
                                                                     alt="Rank Icon"
                                                                     width={25}
                                                                     height={25}
@@ -669,32 +678,32 @@ const PaltaQComponent: React.FC<PaltaQProps> = ({
 
                                     {/* Blooms Badge */}
                                     <div className="flex flex-wrap items-center gap-1">
-                                        {paltaQ.questionType[0].remembering && (
+                                        {paltaQ.questionType?.[0]?.remembering && (
                                             <div className="badge bg-[#393d71] px-2" data-tooltip-content="Remembering..." data-tooltip-id="PQ-badge-remember">
                                                 <span className="font-bold text-white text-[10px] sm:text-xs">RE</span>
                                             </div>
                                         )}
-                                        {paltaQ.questionType[0].understanding && (
+                                        {paltaQ.questionType?.[0]?.understanding && (
                                             <div className="badge bg-[#63899f] px-1.5 py-1" data-tooltip-content="Understanding..." data-tooltip-id="PQ-badge-understand">
                                                 <span className="font-bold text-white text-[10px] sm:text-xs">UN</span>
                                             </div>
                                         )}
-                                        {paltaQ.questionType[0].applying && (
+                                        {paltaQ.questionType?.[0]?.applying && (
                                             <div className="badge bg-[#576042] px-1.5 py-1" data-tooltip-content="Applying..." data-tooltip-id="PQ-badge-apply">
                                                 <span className="font-bold text-white text-[10px] sm:text-xs">AP</span>
                                             </div>
                                         )}
-                                        {paltaQ.questionType[0].analyzing && (
+                                        {paltaQ.questionType?.[0]?.analyzing && (
                                             <div className="badge bg-[#578a72] px-1.5 py-1" data-tooltip-content="Analyzing..." data-tooltip-id="PQ-badge-analyze">
                                                 <span className="font-bold text-white text-[10px] sm:text-xs">AN</span>
                                             </div>
                                         )}
-                                        {paltaQ.questionType[0].evaluating && (
+                                        {paltaQ.questionType?.[0]?.evaluating && (
                                             <div className="badge bg-[#dca146] px-1.5 py-1" data-tooltip-content="Evaluating..." data-tooltip-id="PQ-badge-evaluate">
                                                 <span className="font-bold text-white text-[10px] sm:text-xs">EV</span>
                                             </div>
                                         )}
-                                        {paltaQ.questionType[0].creating && (
+                                        {paltaQ.questionType?.[0]?.creating && (
                                             <div className="badge bg-[#cb484f] px-1.5 py-1" data-tooltip-content="Creating..." data-tooltip-id="PQ-badge-create">
                                                 <span className="font-bold text-white text-[10px] sm:text-xs">CR</span>
                                             </div>

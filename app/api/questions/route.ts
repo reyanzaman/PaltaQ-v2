@@ -1,3 +1,4 @@
+import { resilientRoute } from '@/app/lib/resilient-route';
 import { NextApiResponse } from "next";
 import prisma from "@/app/lib/prisma";
 
@@ -31,7 +32,7 @@ function errorResponse(message: string, status: number = 500, extra?: any) {
   );
 }
 
-export async function getHandler(req: Request, res: NextApiResponse) {
+async function getHandler(req: Request) {
   if (req.method === "GET") {
     const url = req?.url ? new URL(req.url) : null;
     const cid = url?.searchParams.get("cid");
@@ -138,7 +139,7 @@ export async function getHandler(req: Request, res: NextApiResponse) {
   return errorResponse("Method not allowed", 405);
 }
 
-async function postHandler(req: Request, res: NextApiResponse) {
+async function postHandler(req: Request) {
   if (req.method === "POST") {
     try {
       const token = await getToken({ req: req as any, secret });
@@ -387,5 +388,5 @@ async function postHandler(req: Request, res: NextApiResponse) {
   return errorResponse("Method not allowed", 405);
 }
 
-export { getHandler as GET };
-export { postHandler as POST };
+export const GET = resilientRoute(getHandler);
+export const POST = resilientRoute(postHandler);

@@ -1,7 +1,8 @@
+import { resilientRoute } from '@/app/lib/resilient-route';
 import { NextApiResponse } from 'next';
 import prisma from '@/app/lib/prisma';
 
-export async function getHandler(req: Request, res: NextApiResponse) {
+async function getHandler(req: Request) {
     if (req.method === 'GET') {
         const url = req?.url ? new URL(req.url) : null;
         const cid = url?.searchParams.get('cid');
@@ -62,7 +63,7 @@ export async function getHandler(req: Request, res: NextApiResponse) {
     }
 }
 
-export async function postHandler(req: Request, res: NextApiResponse) {
+async function postHandler(req: Request) {
     if (req.method === 'POST') {
         const { classId, topicName } = await req.json();
 
@@ -108,7 +109,7 @@ export async function postHandler(req: Request, res: NextApiResponse) {
     }
 };
 
-export async function deleteHandler(req: Request, res: NextApiResponse) {
+async function deleteHandler(req: Request) {
     if (req.method === 'DELETE') {
         const url = req?.url ? new URL(req.url) : null;
         const id = url?.searchParams.get('id');
@@ -146,7 +147,7 @@ export async function deleteHandler(req: Request, res: NextApiResponse) {
     }
 }
 
-export async function patchHandler(req: Request, res: NextApiResponse) {
+async function patchHandler(req: Request) {
     if (req.method === 'PATCH') {
         const url = req?.url ? new URL(req.url) : null;
         const topicId = url?.searchParams.get('tid');
@@ -202,7 +203,7 @@ export async function patchHandler(req: Request, res: NextApiResponse) {
     }
 }
 
-export { getHandler as GET };
-export { postHandler as POST };
-export { deleteHandler as DELETE };
-export { patchHandler as PATCH };
+export const GET = resilientRoute(getHandler);
+export const POST = resilientRoute(postHandler);
+export const DELETE = resilientRoute(deleteHandler);
+export const PATCH = resilientRoute(patchHandler);

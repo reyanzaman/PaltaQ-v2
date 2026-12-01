@@ -41,3 +41,8 @@ next-env.d.ts
 
 # vscode
 /.vscode/
+
+# local verification artifacts
+/test-results/
+/playwright-report/
+/.audit-local.json
